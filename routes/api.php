@@ -29,6 +29,10 @@ Route::get('/reset-password/{token}', [ResetPasswordController::class, 'reset'])
     ->middleware('guest')
     ->name('password.reset');
 
+Route::post('/reset-password', [ResetPasswordController::class, 'update'])
+    ->middleware('guest')
+    ->name('password.update');
+
 // Route::post('logout', [LogoutController::class, 'logout'])->name('logout');
 
 Route::prefix('admin')->group(function () {
