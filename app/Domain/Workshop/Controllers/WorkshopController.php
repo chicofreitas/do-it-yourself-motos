@@ -15,11 +15,17 @@ use Illuminate\Http\Response;
 
 class WorkshopController extends Controller
 {
+    /**
+     * List Workshops
+     */
     public function index(ListWorkshops $listWorkshops): JsonResponse
     {
         return response()->json($listWorkshops->handle());
     }
 
+    /**
+     * Stores a Workshop
+     */
     public function store(StoreWorkshopRequest $request, CreateWorkshop $createWorkshop): JsonResponse
     {
         return response()->json(
@@ -28,11 +34,17 @@ class WorkshopController extends Controller
         );
     }
 
+    /**
+     * Show a specified Workshop
+     */
     public function show(Workshop $workshop): JsonResponse
     {
         return response()->json($workshop);
     }
 
+    /**
+     * Updates the specified Workshop
+     */
     public function update(
         UpdateWorkshopRequest $request,
         Workshop $workshop,
@@ -43,6 +55,9 @@ class WorkshopController extends Controller
         );
     }
 
+    /**
+     * Destroy the specified Workshop
+     */
     public function destroy(Workshop $workshop, DeleteWorkshop $deleteWorkshop): Response
     {
         $deleteWorkshop->handle($workshop);
