@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Domain\Workshop\Controllers;
+
+use App\Domain\Workshop\Actions\CreateWorkshop;
+use App\Domain\Workshop\Actions\DeleteWorkshop;
+use App\Domain\Workshop\Actions\ListWorkshops;
+use App\Domain\Workshop\Actions\UpdateWorkshop;
+use App\Domain\Workshop\Models\Workshop;
+use App\Domain\Workshop\Requests\StoreWorkshopRequest;
+use App\Domain\Workshop\Requests\UpdateWorkshopRequest;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
+
+class WorkshopController extends Controller
+{
+    public function index(ListWorkshops $listWorkshops): JsonResponse
+    {
+        return response()->json($listWorkshops->handle());
+    }
+
+    public function store(StoreWorkshopRequest $request, CreateWorkshop $createWorkshop): JsonResponse
+    {
+        return response()->json(
+            $createWorkshop->handle($request->validated()),
+            Response::HTTP_CREATED,
+        );
+    }
+
+    public function show(Workshop $workshop): JsonResponse
+    {
+        return response()->json($workshop);
+    }
+
+    public function update(
+        UpdateWorkshopRequest $request,
+        Workshop $workshop,
+        UpdateWorkshop $updateWorkshop,
+    ): JsonResponse {
+        return response()->json(
+            $updateWorkshop->handle($workshop, $request->validated()),
+        );
+    }
+
+    public function destroy(Workshop $workshop, DeleteWorkshop $deleteWorkshop): Response
+    {
+        $deleteWorkshop->handle($workshop);
+
+        return response()->noContent();
+    }
+}

@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Workshop\Controllers\WorkshopController;
 use App\Http\Controllers\Administration\UserController;
 use App\Http\Controllers\Identity\AuthController;
 use App\Http\Controllers\Identity\EmailVerificationController;
@@ -39,4 +40,12 @@ Route::post('/logout', [LogoutController::class, 'logout'])
 
 Route::prefix('admin')->group(function () {
     Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
+
+    Route::apiResource('workshops', WorkshopController::class)->names([
+        'index' => 'admin.workshops.index',
+        'store' => 'admin.workshops.store',
+        'show' => 'admin.workshops.show',
+        'update' => 'admin.workshops.update',
+        'destroy' => 'admin.workshops.destroy',
+    ]);
 });
