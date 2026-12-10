@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Administration\UserController;
 use App\Http\Controllers\Identity\AuthController;
+use App\Http\Controllers\Identity\LogoutController;
 use App\Http\Controllers\Identity\EmailVerificationController;
 use App\Http\Controllers\Identity\RegisterController;
 use App\Http\Controllers\Identity\ResetPasswordController;
@@ -33,7 +34,8 @@ Route::post('/reset-password', [ResetPasswordController::class, 'update'])
     ->middleware('guest')
     ->name('password.update');
 
-// Route::post('logout', [LogoutController::class, 'logout'])->name('logout');
+Route::post('/logout', [LogoutController::class, 'logout'])
+    ->middleware('auth:sanctum');
 
 Route::prefix('admin')->group(function () {
     Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
