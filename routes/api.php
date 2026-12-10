@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\Administration\UserController;
 use App\Http\Controllers\Identity\AuthController;
-use App\Http\Controllers\Identity\LogoutController;
 use App\Http\Controllers\Identity\EmailVerificationController;
+use App\Http\Controllers\Identity\LogoutController;
 use App\Http\Controllers\Identity\RegisterController;
 use App\Http\Controllers\Identity\ResetPasswordController;
 use Illuminate\Http\Request;
