@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Domain\Workshop\Requests;
+namespace App\Domain\Workshop\Http\Requests;
 
 use App\Domain\Workshop\Models\Workshop;
-use Illuminate\Contracts\Validation\InvokableRule;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -16,7 +15,9 @@ class UpdateWorkshopRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, string|ValidationRule|InvokableRule>>
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {

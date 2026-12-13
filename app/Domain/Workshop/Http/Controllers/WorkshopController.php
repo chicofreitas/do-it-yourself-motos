@@ -1,14 +1,14 @@
 <?php
 
-namespace App\Domain\Workshop\Controllers;
+namespace App\Domain\Workshop\Http\Controllers;
 
 use App\Domain\Workshop\Actions\CreateWorkshop;
 use App\Domain\Workshop\Actions\DeleteWorkshop;
 use App\Domain\Workshop\Actions\ListWorkshops;
 use App\Domain\Workshop\Actions\UpdateWorkshop;
 use App\Domain\Workshop\Models\Workshop;
-use App\Domain\Workshop\Requests\StoreWorkshopRequest;
-use App\Domain\Workshop\Requests\UpdateWorkshopRequest;
+use App\Domain\Workshop\Http\Requests\StoreWorkshopRequest;
+use App\Domain\Workshop\Http\Requests\UpdateWorkshopRequest;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;

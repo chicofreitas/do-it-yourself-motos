@@ -1,6 +1,7 @@
 <?php
 
-use App\Domain\Workshop\Controllers\WorkshopController;
+use App\Domain\Workshop\Http\Controllers\WorkshopController;
+use App\Http\Controllers\CityController;
 use App\Http\Controllers\Administration\UserController;
 use App\Http\Controllers\Identity\AuthController;
 use App\Http\Controllers\Identity\EmailVerificationController;
@@ -38,8 +39,16 @@ Route::post('/reset-password', [ResetPasswordController::class, 'update'])
 Route::post('/logout', [LogoutController::class, 'logout'])
     ->middleware('auth:sanctum');
 
-Route::prefix('admin')->group(function () {
+Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
     Route::get('users', [UserController::class, 'index'])->name('admin.users.index');
+
+    Route::apiResource('cities', CityController::class)->names([
+        'idnex' => 'admin.cities.index',
+        'store' => 'admin.cities.store',
+        'show' => 'admin.cities.show',
+        'update' => 'admin.cities.update',
+        'destroy' => 'admin.cities.destroy',
+    ]);
 
     Route::apiResource('workshops', WorkshopController::class)->names([
         'index' => 'admin.workshops.index',

@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Domain\Workshop\Requests;
+namespace App\Domain\Workshop\Http\Requests;
 
-use Illuminate\Contracts\Validation\InvokableRule;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -14,7 +13,9 @@ class StoreWorkshopRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, string|ValidationRule|InvokableRule>>
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -31,7 +32,7 @@ class StoreWorkshopRequest extends FormRequest
             'neighborhood' => ['required', 'string', 'max:100'],
             'city_id' => ['required', 'integer', 'exists:cities,id'],
             'description' => ['nullable', 'string'],
-            'logo_path' => ['required', 'string', 'max:255'],
+            'logo_path' => ['nullable', 'required', 'string', 'max:255'],
             'is_active' => ['required', 'boolean'],
         ];
     }
