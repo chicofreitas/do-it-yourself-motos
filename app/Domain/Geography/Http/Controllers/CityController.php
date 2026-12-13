@@ -6,10 +6,10 @@ use App\Domain\Geography\Actions\CreateCity;
 use App\Domain\Geography\Actions\DeleteCity;
 use App\Domain\Geography\Actions\ListCities;
 use App\Domain\Geography\Actions\UpdateCity;
+use App\Domain\Geography\Models\City;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreCityRequest;
 use App\Http\Requests\UpdateCityRequest;
-use App\Models\City;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 
@@ -46,11 +46,10 @@ class CityController extends Controller
      * Update the specified resource in storage.
      */
     public function update(
-        UpdateCityRequest $request, 
+        UpdateCityRequest $request,
         City $city,
         UpdateCity $updateCity,
-    ): JsonResponse
-    {
+    ): JsonResponse {
         return response()->json(
             $updateCity->handle($city, $request->validated()),
         );

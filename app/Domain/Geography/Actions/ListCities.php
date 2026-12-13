@@ -11,7 +11,7 @@ class ListCities
     use AsAction;
 
     /**
-     * @return Collection<int, City;>
+     * @return Collection<int, City>
      */
     public function handle(): Collection
     {

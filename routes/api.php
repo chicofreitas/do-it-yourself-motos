@@ -1,7 +1,7 @@
 <?php
 
 use App\Domain\Workshop\Http\Controllers\WorkshopController;
-use App\Http\Controllers\CityController;
+use App\Domain\Geography\Http\Controllers\CityController;
 use App\Http\Controllers\Administration\UserController;
 use App\Http\Controllers\Identity\AuthController;
 use App\Http\Controllers\Identity\EmailVerificationController;
