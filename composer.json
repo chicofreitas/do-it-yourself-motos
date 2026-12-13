@@ -16,6 +16,7 @@
         "laravel/sanctum": "^4.0",
         "laravel/telescope": "^5.29",
         "laravel/tinker": "^3.0",
+        "laravellegends/pt-br-validator": "^13.0",
         "lorisleiva/laravel-actions": "^2.13"
     },
     "require-dev": {
