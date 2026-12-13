@@ -1,10 +1,16 @@
 <?php
 
+use App\Domain\Geography\Models\City;
 use App\Domain\Workshop\Models\Workshop;
-use App\Models\City;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    Sanctum::actingAs(User::factory()->create());
+});
 
 function workshopPayload(City $city, array $overrides = []): array
 {
@@ -28,7 +34,7 @@ function workshopPayload(City $city, array $overrides = []): array
 
 describe('workshops API', function () {
     it('lists workshops in name order and omits soft-deleted workshops', function () {
-        $city = City::create(['name' => 'Porto Alegre']);
+        $city = City::create(['name' => 'Londrina']);
         Workshop::create(workshopPayload($city, ['name' => 'Zulu Garage', 'slug' => 'zulu-garage']));
         Workshop::create(workshopPayload($city, ['name' => 'Alpha Garage', 'slug' => 'alpha-garage']));
         $deletedWorkshop = Workshop::create(workshopPayload($city, ['name' => 'Closed Garage', 'slug' => 'closed-garage']));
@@ -42,7 +48,7 @@ describe('workshops API', function () {
     });
 
     it('creates a workshop with a UUID and persists its attributes', function () {
-        $city = City::create(['name' => 'Porto Alegre']);
+        $city = City::create(['name' => 'Londrina']);
 
         $response = $this->postJson('/api/v1/admin/workshops', workshopPayload($city));
 
@@ -72,7 +78,7 @@ describe('workshops API', function () {
     });
 
     it('rejects a city that does not exist', function () {
-        $city = City::create(['name' => 'Porto Alegre']);
+        $city = City::create(['name' => 'Londrina']);
         $payload = workshopPayload($city, ['city_id' => 9999]);
 
         $this->postJson('/api/v1/admin/workshops', $payload)
@@ -82,7 +88,7 @@ describe('workshops API', function () {
     });
 
     it('shows a workshop by its UUID', function () {
-        $city = City::create(['name' => 'Porto Alegre']);
+        $city = City::create(['name' => 'Londrina']);
         $workshop = Workshop::create(workshopPayload($city));
 
         $this->getJson("/api/v1/admin/workshops/{$workshop->id}")
@@ -92,7 +98,7 @@ describe('workshops API', function () {
     });
 
     it('updates a workshop without treating its existing slug as a duplicate', function () {
-        $city = City::create(['name' => 'Porto Alegre']);
+        $city = City::create(['name' => 'Londrina']);
         $workshop = Workshop::create(workshopPayload($city));
 
         $this->patchJson("/api/v1/admin/workshops/{$workshop->id}", [
@@ -106,7 +112,7 @@ describe('workshops API', function () {
     });
 
     it('rejects a slug already used by another workshop', function () {
-        $city = City::create(['name' => 'Porto Alegre']);
+        $city = City::create(['name' => 'Londrina']);
         Workshop::create(workshopPayload($city));
         $otherWorkshop = Workshop::create(workshopPayload($city, [
             'name' => 'Southside Motors',
@@ -121,7 +127,7 @@ describe('workshops API', function () {
     });
 
     it('soft-deletes a workshop and no longer resolves it by UUID', function () {
-        $city = City::create(['name' => 'Porto Alegre']);
+        $city = City::create(['name' => 'Londrina']);
         $workshop = Workshop::create(workshopPayload($city));
 
         $this->deleteJson("/api/v1/admin/workshops/{$workshop->id}")

@@ -2,7 +2,7 @@
 
 namespace App\Domain\Workshop\Models;
 
-use App\Models\City;
+use App\Domain\Geography\Models\City;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
