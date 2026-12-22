@@ -3,9 +3,12 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 use Dedoc\Scramble\Support\Generator\SecurityScheme;
 use Dedoc\Scramble\Support\Generator\OpenApi;
 use Dedoc\Scramble\Scramble;
+use App\Domain\Workshop\Models\Workshop;
+use App\Domain\Workshop\Policies\WorkshopPolicy;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -28,5 +31,7 @@ class AppServiceProvider extends ServiceProvider
                     SecurityScheme::http('bearer', 'JWT')
                 );
             });
+        
+        //Gate::policy(Workshop::class, WorkshopPolicy::class);
     }
 }

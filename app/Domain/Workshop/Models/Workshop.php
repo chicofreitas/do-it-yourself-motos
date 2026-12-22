@@ -3,11 +3,14 @@
 namespace App\Domain\Workshop\Models;
 
 use App\Domain\Geography\Models\City;
+use App\Domain\Workshop\Policies\WorkshopPolicy;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 
 #[Fillable([
     'name',
@@ -25,6 +28,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'logo_path',
     'is_active',
 ])]
+#[UsePolicy(WorkshopPolicy::class)]
 class Workshop extends Model
 {
     use HasUuids;
@@ -40,5 +44,10 @@ class Workshop extends Model
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
+    }
+
+    public function members(): HasMany
+    {
+        return $this->hasMany(WorkshopMember::class);
     }
 }

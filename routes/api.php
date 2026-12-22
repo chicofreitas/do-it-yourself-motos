@@ -2,6 +2,7 @@
 
 use App\Domain\Geography\Http\Controllers\CityController;
 use App\Domain\Workshop\Http\Controllers\WorkshopController;
+use App\Domain\Workshop\Http\Controllers\WorkshopMemberController;
 use App\Http\Controllers\Administration\UserController;
 use App\Http\Controllers\Identity\AuthController;
 use App\Http\Controllers\Identity\EmailVerificationController;
@@ -57,4 +58,14 @@ Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
         'update' => 'admin.workshops.update',
         'destroy' => 'admin.workshops.destroy',
     ]);
+
+    Route::apiResource('workshops.members', WorkshopMemberController::class)
+        ->scoped(['workshop' => 'id', 'member' => 'id'])
+        ->names([
+            'index' => 'admin.workshops.members.index',
+            'store' => 'admin.workshops.members.store',
+            'show' => 'admin.workshops.members.show',
+            'update' => 'admin.workshops.members.update',
+            'destroy' => 'admin.workshops.members.destroy',
+        ]);
 });
